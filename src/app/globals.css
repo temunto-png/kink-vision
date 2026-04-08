@@ -27,11 +27,7 @@ body {
     radial-gradient(circle at bottom left, rgba(255, 207, 171, 0.18), transparent 24%),
     linear-gradient(180deg, #221517 0%, #130f0f 48%, #0e0a0b 100%);
   color: var(--foreground);
-  font-family:
-    "Noto Sans JP",
-    "Hiragino Sans",
-    "Yu Gothic",
-    sans-serif;
+  font-family: inherit;
 }
 
 a {

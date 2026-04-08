@@ -7,7 +7,11 @@ declare const self: DedicatedWorkerGlobalScope;
 
 async function loadBitmap(buffer: ArrayBuffer, mimeType: string) {
   const blob = new Blob([buffer], { type: mimeType });
-  return createImageBitmap(blob);
+  try {
+    return await createImageBitmap(blob);
+  } catch {
+    throw new Error("BROWSER_UNSUPPORTED");
+  }
 }
 
 function supportsOffscreenRendering() {
@@ -45,7 +49,12 @@ async function renderImage({ buffer, mimeType, profile, position }: RenderReques
   // WebP は出力形式としてサポートが不安定なため JPEG にフォールバック
   const outputType = mimeType === "image/png" ? "image/png" : "image/jpeg";
   const blobOptions = outputType === "image/jpeg" ? { type: outputType, quality: 0.92 } : { type: outputType };
-  const blob = await canvas.convertToBlob(blobOptions);
+  let blob: Blob;
+  try {
+    blob = await canvas.convertToBlob(blobOptions);
+  } catch {
+    return { ok: false, error: "BROWSER_UNSUPPORTED" };
+  }
   const dataUrl = await new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => {
@@ -71,7 +80,11 @@ self.onmessage = async (event: MessageEvent<RenderRequest>) => {
   try {
     const result = await renderImage(event.data);
     self.postMessage(result);
-  } catch {
-    self.postMessage({ ok: false, error: "画像生成に失敗しました。" } satisfies RenderResult);
+  } catch (err) {
+    const isBrowserUnsupported = err instanceof Error && err.message === "BROWSER_UNSUPPORTED";
+    self.postMessage({
+      ok: false,
+      error: isBrowserUnsupported ? "BROWSER_UNSUPPORTED" : "画像生成に失敗しました。",
+    } satisfies RenderResult);
   }
 };

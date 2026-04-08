@@ -1,6 +1,6 @@
 # Kink Vision — セッション進捗
 
-最終更新: 2026-04-07 (セッション2)
+最終更新: 2026-04-08 (セッション4・続き)
 
 ## 完了事項
 
@@ -50,9 +50,37 @@
   - SEO戦略 → sitemap.xml・robots.txt・canonical設定を追加
 - [x] **MVP実装完了 (Codex)**: Next.js 14 App Router + TypeScript + Tailwind CSS、ビルド成功
 - [x] **コードレビュー実施 (2026-04-08)**: Critical 2件・Important 4件を特定 → `.claude/code-review-results.md` に詳細保存
-- [ ] **Criticalバグ修正**: OffscreenCanvas/convertToBlob iOS Safari対応（#1/#2）
-- [ ] **Important修正**: MAX_FILE_SIZE引き下げ（#3）、sitemap.tsから/result削除（#5）、adVisible接続（#10）
-- [ ] 修正後に再ビルド・動作確認
+- [x] **Codexレビュー反映 (2026-04-08, セッション3)**:
+  - OGP参照修正: `og-default.png`（1200×630）を生成・配置、layout.tsxの参照を修正
+  - Web Share API実装: モバイルで画像Blobをネイティブ共有シート経由で直接投稿可能に。デスクトップはX intent fallback
+  - ダウンロードMIME修正: ファイル名を `image/png` → `.png` / `image/jpeg` → `.jpg` と動的切り替え
+  - AdBanner刷新: プレースホルダー文言を完全削除、非表示時は`null`返却、`visible={adVisible}`接続済み
+  - ビルド成功確認済み
+- [x] **Gitリポジトリ初期化・初回push (2026-04-08)**:
+  - リモート: https://github.com/temunto-png/kink-vision.git
+  - 48ファイル、初回コミット `73ead12`
+
+- [x] **iOS Safari フォールバック修正 (2026-04-08, セッション4)**:
+  - `canvasWorker.ts`: `createImageBitmap()` / `canvas.convertToBlob()` のランタイム失敗時に `BROWSER_UNSUPPORTED` を返すよう修正
+  - `canvasRenderer.ts`: フォールバック (`renderWithMainThread`) は既に正しく実装済み → 変更不要
+  - `sitemap.ts`: `/result` は元々含まれていない → 変更不要
+  - `ImageUploader.tsx`: `MAX_FILE_SIZE` は既に 3MB → 変更不要
+  - ビルド成功確認済み
+
+- [x] **Cloudflare Pages 設定 (2026-04-08, セッション4)**:
+  - `.node-version` (Node 20) 作成
+  - ビルド設定: コマンド `npm run build` / 出力ディレクトリ `out`（`output: "export"` のため `.next` ではなく `out`）
+  - 残作業: Cloudflare Pages ダッシュボードで GitHub 連携・ビルド設定を手動入力（URL確定後 TrafficJunky 申請）
+- [x] **Noto Sans JP サブセット化 (2026-04-08, セッション4)**:
+  - `layout.tsx` に `next/font/google` (Noto_Sans_JP, weight 400/700, display swap) 追加
+  - `globals.css` の手動 font-family 宣言を `inherit` に変更（next/font のクラスに委譲）
+  - unicode-range 分割 woff2 を自己ホスト → ブラウザは必要チャンクのみ取得（CSP: `font-src 'self'` 対応済み）
+  - ビルド成功確認済み
+
+## 未完了 / 次のアクション
+
+- [ ] **Cloudflare Pages デプロイ**: ダッシュボードで GitHub 連携 → ビルドコマンド `npm run build` / 出力ディレクトリ `out`
+- [ ] **TrafficJunky 審査申請**: デプロイ後にURL確定してから申請
 
 ## コードレビュー結果 (2026-04-08)
 

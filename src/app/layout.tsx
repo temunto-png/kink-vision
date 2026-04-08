@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
+import { Noto_Sans_JP } from "next/font/google";
 import Link from "next/link";
 import { AgeGate } from "@/components/AgeGate";
 import { CookieConsent } from "@/components/CookieConsent";
 import { getServiceUrl } from "@/lib/shareUtils";
 import "./globals.css";
+
+const notoSansJP = Noto_Sans_JP({
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+});
 
 const serviceUrl = getServiceUrl();
 
@@ -35,7 +43,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ja">
+    <html lang="ja" className={notoSansJP.className}>
       <body>
         <AgeGate />
         <div className="grid-backdrop min-h-screen bg-hero-grid">
