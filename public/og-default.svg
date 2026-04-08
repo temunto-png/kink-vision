@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#120d0f"/>
+      <stop offset="50%" stop-color="#311d21"/>
+      <stop offset="100%" stop-color="#ff775b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="970" cy="120" r="140" fill="rgba(255,229,219,0.22)"/>
+  <circle cx="170" cy="540" r="180" fill="rgba(255,255,255,0.1)"/>
+  <text x="90" y="230" fill="#fff8f2" font-size="72" font-family="sans-serif" font-weight="700">Kink Vision</text>
+  <text x="90" y="320" fill="#ffe5db" font-size="40" font-family="sans-serif">画像からランダムな性癖プロフィールを生成</text>
+  <rect x="90" y="384" width="520" height="132" rx="28" fill="rgba(255,248,242,0.12)" stroke="rgba(255,248,242,0.24)"/>
+  <text x="126" y="438" fill="#fff8f2" font-size="28" font-family="sans-serif">経験人数: 42</text>
+  <text x="126" y="478" fill="#fff8f2" font-size="28" font-family="sans-serif">初体験: 17歳</text>
+  <text x="126" y="518" fill="#fff8f2" font-size="28" font-family="sans-serif">したい: キス, バック, 露出</text>
