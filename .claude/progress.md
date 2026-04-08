@@ -79,8 +79,10 @@
 
 ## 未完了 / 次のアクション
 
-- [ ] **Cloudflare Pages デプロイ**: ダッシュボードで GitHub 連携 → ビルドコマンド `npm run build` / 出力ディレクトリ `out`
-- [ ] **TrafficJunky 審査申請**: デプロイ後にURL確定してから申請
+- [x] **Cloudflare Pages デプロイ完了 (2026-04-08)**: `kink-vision.pages.dev` にデプロイ成功
+  - Worker として誤作成されたプロジェクトを削除し Pages として再作成
+  - ビルド設定: `npm run build` / 出力ディレクトリ `out`
+- [ ] **TrafficJunky 審査申請**: URL `https://kink-vision.pages.dev` で申請可能
 
 ## コードレビュー結果 (2026-04-08)
 
