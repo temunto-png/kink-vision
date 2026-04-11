@@ -1,14 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { AdBanner } from "@/components/AdBanner";
 import { buildXShareText, buildXShareUrl } from "@/lib/shareUtils";
-import { clearImageSession } from "@/hooks/useImageSession";
 
 type Props = {
   dataUrl: string;
   serviceUrl: string;
+  onRetry: () => void;
 };
 
 function getMimeAndExt(dataUrl: string): { mime: string; ext: string } {
@@ -23,10 +22,8 @@ async function dataUrlToFile(dataUrl: string): Promise<File> {
   return new File([blob], `kink-vision-result.${ext}`, { type: mime });
 }
 
-export function ShareButtons({ dataUrl, serviceUrl }: Props) {
-  const router = useRouter();
+export function ShareButtons({ dataUrl, serviceUrl, onRetry }: Props) {
   const [adVisible, setAdVisible] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [sharing, setSharing] = useState(false);
 
   const { ext } = getMimeAndExt(dataUrl);
@@ -40,28 +37,22 @@ export function ShareButtons({ dataUrl, serviceUrl }: Props) {
           files: [file],
           text: buildXShareText(serviceUrl),
         });
+      } else if (navigator.share) {
+        await navigator.share({
+          url: serviceUrl,
+          text: buildXShareText(serviceUrl),
+        });
       } else {
-        // fallback: open X intent
         window.open(buildXShareUrl(serviceUrl), "_blank", "noopener,noreferrer");
       }
-    } catch {
-      // user cancelled or error — silently ignore
+    } catch (err) {
+      if (err instanceof Error && err.name !== "AbortError") {
+        window.open(buildXShareUrl(serviceUrl), "_blank", "noopener,noreferrer");
+      }
     } finally {
       setSharing(false);
       setAdVisible(true);
     }
-  };
-
-  const copyLink = async () => {
-    await navigator.clipboard.writeText(`${serviceUrl}?ref=share`);
-    setCopied(true);
-    setAdVisible(true);
-    window.setTimeout(() => setCopied(false), 1500);
-  };
-
-  const retry = () => {
-    clearImageSession();
-    router.push("/");
   };
 
   return (
@@ -85,20 +76,12 @@ export function ShareButtons({ dataUrl, serviceUrl }: Props) {
         </a>
         <button
           className="rounded-full border border-white/18 px-5 py-3 font-bold text-white transition hover:bg-white/8"
-          onClick={retry}
+          onClick={onRetry}
           type="button"
         >
           もう一度やる
         </button>
       </div>
-
-      <button
-        className="w-full rounded-full border border-dashed border-white/18 px-5 py-3 text-sm text-white/88 transition hover:bg-white/8"
-        onClick={() => void copyLink()}
-        type="button"
-      >
-        {copied ? "リンクをコピーしました" : "リンクをコピー"}
-      </button>
 
       <AdBanner network="trafficjunky" size="desktop" slot="result-bottom" visible={adVisible} />
     </div>

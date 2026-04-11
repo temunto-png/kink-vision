@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import { renderWithWorker } from "@/lib/canvasRenderer";
 import { generateProfile } from "@/lib/stringGenerator";
-import type { DrawingPosition, KinkProfile } from "@/types";
+import type { DrawingPosition } from "@/types";
 
 type Props = {
   imageFile: File;
   position: DrawingPosition;
-  onComplete: (dataUrl: string, kinkData: KinkProfile) => void;
+  onComplete: (dataUrl: string) => void;
   onProgress: (percent: number) => void;
 };
 
@@ -36,7 +36,7 @@ export function CanvasComposer({ imageFile, position, onComplete, onProgress }: 
         return;
       }
 
-      onComplete(result.dataUrl, profile);
+      onComplete(result.dataUrl);
       setIsProcessing(false);
     }
 

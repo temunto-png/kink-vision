@@ -7,7 +7,7 @@ import { ResultCard } from "@/components/ResultCard";
 import { ShareButtons } from "@/components/ShareButtons";
 import { restoreImageFromSession, restorePositionFromSession } from "@/hooks/useImageSession";
 import { getServiceUrl } from "@/lib/shareUtils";
-import type { DrawingPosition, KinkProfile } from "@/types";
+import type { DrawingPosition } from "@/types";
 
 export default function ResultPage() {
   const [sessionLoaded, setSessionLoaded] = useState(false);
@@ -21,8 +21,12 @@ export default function ResultPage() {
   }, []);
 
   const [dataUrl, setDataUrl] = useState<string | null>(null);
-  const [profile, setProfile] = useState<KinkProfile | null>(null);
   const [progress, setProgress] = useState(0);
+
+  const handleRetry = () => {
+    setDataUrl(null);
+    setProgress(0);
+  };
 
   if (!sessionLoaded) {
     return null;
@@ -62,19 +66,18 @@ export default function ResultPage() {
       {!dataUrl ? (
         <CanvasComposer
           imageFile={imageFile}
-          onComplete={(nextDataUrl, nextProfile) => {
+          onComplete={(nextDataUrl) => {
             setDataUrl(nextDataUrl);
-            setProfile(nextProfile);
           }}
           onProgress={setProgress}
           position={position}
         />
       ) : null}
 
-      {dataUrl && profile ? (
+      {dataUrl ? (
         <>
-          <ResultCard dataUrl={dataUrl} kinkProfile={profile} />
-          <ShareButtons dataUrl={dataUrl} serviceUrl={getServiceUrl()} />
+          <ResultCard dataUrl={dataUrl} />
+          <ShareButtons dataUrl={dataUrl} serviceUrl={getServiceUrl()} onRetry={handleRetry} />
         </>
       ) : null}
     </div>

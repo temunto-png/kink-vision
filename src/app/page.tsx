@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { AgeGate } from "@/components/AgeGate";
 import { ImageUploader } from "@/components/ImageUploader";
 import { saveImageToSession, savePositionToSession } from "@/hooks/useImageSession";
 import type { DrawingPosition } from "@/types";
@@ -43,12 +44,13 @@ export default function HomePage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-5 pb-10 pt-8 md:px-8 md:pt-12">
+      <AgeGate />
       <section className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
         <div className="space-y-6">
           <div className="space-y-4">
             <p className="text-sm uppercase tracking-[0.3em] text-orange-200/72">Viral Image Generator</p>
             <h1 className="max-w-3xl text-4xl font-black leading-tight text-white md:text-6xl">
-              画像から、遊び心のある
+              画像から
               <span className="text-[#ff9a7d]">性癖プロフィール</span>
               を作る。
             </h1>
