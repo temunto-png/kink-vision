@@ -1,6 +1,6 @@
 # Kink Vision — セッション進捗
 
-最終更新: 2026-04-08 (セッション4・続き)
+最終更新: 2026-04-11 (セッション5)
 
 ## 完了事項
 
@@ -83,6 +83,40 @@
   - Worker として誤作成されたプロジェクトを削除し Pages として再作成
   - ビルド設定: `npm run build` / 出力ディレクトリ `out`
 - [ ] **TrafficJunky 審査申請**: URL `https://kink-vision.pages.dev` で申請可能
+
+## セッション5 (2026-04-11) — Claude Code 設定ヘルスチェック結果
+
+### 修正タスク（優先順）
+
+| 優先度 | タスク | 詳細 |
+|--------|--------|------|
+| 🔴 Critical | ~~`settings.local.json` を `.gitignore` に追加~~ | ✅ 完了 (2026-04-11) |
+| 🟠 Structural | ~~`defaultMode` を `bypassPermissions` → `acceptEdits` に変更~~ | ✅ 完了 (2026-04-11) |
+| 🟡 Incremental | ~~プロジェクト直下に `CLAUDE.md` を作成~~ | ✅ 完了 (2026-04-11) |
+
+### 修正手順メモ
+
+**`.gitignore` に追加:**
+```
+.claude/settings.local.json
+```
+
+**`settings.local.json` の `defaultMode` 変更:**
+```json
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [ ... 現行リストを維持 ... ]
+  }
+}
+```
+
+**プロジェクト `CLAUDE.md` に記載すべき内容:**
+- Next.js 14 App Router + `output: "export"` 必須（`next export` 廃止のため `output: "export"` を next.config で設定）
+- ビルド出力: `out/` ディレクトリ（`.next/` ではない）
+- ホスティング: Cloudflare Pages（`kink-vision.pages.dev`）
+- フォント: `next/font/google` (Noto Sans JP) — CSP `font-src 'self'` 対応済み
+- 成人向けコンテンツのため AdSense 不可、TrafficJunky 審査待ち
 
 ## コードレビュー結果 (2026-04-08)
 
