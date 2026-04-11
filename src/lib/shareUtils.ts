@@ -6,14 +6,14 @@ export function getServiceUrl() {
 
 export function buildXShareUrl(serviceUrl: string) {
   const text = encodeURIComponent(
-    `性癖是全部ばれちゃうよ。あなたも試してみる？\n${serviceUrl}\n#KinkVision #性癖透視`,
+    `性癖全部ばれちゃうよ。あなたも試してみる？\n${serviceUrl}\n#KinkVision #性癖透視`,
   );
 
   return `https://x.com/intent/tweet?text=${text}`;
 }
 
 export function buildXShareText(serviceUrl: string) {
-  return `性癖是全部ばれちゃうよ。あなたも試してみる？\n${serviceUrl}\n#KinkVision #性癖透視`;
+  return `性癖全部ばれちゃうよ。あなたも試してみる？\n${serviceUrl}\n#KinkVision #性癖透視`;
 }
 
 export function buildLineCopyUrl(serviceUrl: string) {
